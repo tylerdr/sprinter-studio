@@ -2,6 +2,10 @@
 
 *Append-only, newest first. Never edit old entries.*
 
+## 2026-12-12 · Business owner routes
+
+The owner card separates a data licensing review from help documenting work for the team. Updated the machine-readable routing and PortCoAudit listing, removed the outdated screenshot from the listing and added browser checks for both routes.
+
 ---
 
 ## 2026-11-23 — Sprinter web family Phase 1: Studio as "Prove" (Claude Code session)

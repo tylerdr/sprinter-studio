@@ -48,3 +48,7 @@ Tyler: Add other Tai Durden projects that are live on real domains, including re
 **Direction:** Make sprinter.ai, sprinterconsulting.com, sprinterdataworks.com and sprinter.studio read as one credible AI-leader brand family. Phase 1 keeps each site's visual identity (no logo, palette or font changes) and fixes copy, SEO/AEO/GEO and cross-linking, then ships to production. Studio's role is **Prove**: the venture studio and public experiment ledger, not a commercial offer.
 **Studio scope:** shorter first screen that says what this is in one read; "Work with Sprinter" routing to the right family offer instead of only the Executive AI Accelerator; shared "The Sprinter family" footer with the canonical one-liners; entity graph per the brief; llms.txt with Sprinter Dataworks; explicit AI-crawler robots rules; breadcrumbs and per-page OG. Ledger entries keep their evidence and boundaries; no new claims.
 **Spec impact:** Commercial routing revision recorded in `site-role-and-guardrails-2026-08-15.md`.
+
+## 2026-12-12 · Business owner routes
+
+Give business owners clear routes to workflow handoffs and licensing reviews. Preserve the venture ledger and independent brands.

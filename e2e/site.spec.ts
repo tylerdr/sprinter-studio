@@ -66,6 +66,9 @@ test('venture records link only to live destinations', async ({ page }) => {
 
   await page.goto('/ventures/portcoaudit')
   await expect(page.locator('main a[href="https://portcoaudit.com"]')).toBeVisible()
+  await expect(page.locator('main')).toContainText('one company and market')
+  await expect(page.locator('main')).not.toContainText('10 business days')
+  await expect(page.locator('main img[src*="portcoaudit"]')).toHaveCount(0)
   await expect(page.locator('main')).not.toContainText(/retired/i)
 
   for (const venture of archivedVentures) {
@@ -110,6 +113,21 @@ test('mobile navigation opens and remains usable', async ({ page }, testInfo) =>
   await page.getByRole('button', { name: /open menu/i }).click()
   await expect(page.locator('#studio-mobile-nav')).toBeVisible()
   await expect(page.locator('#studio-mobile-nav a[href="/playbook"]')).toBeVisible()
+})
+
+test('owners can choose a private handoff or a separate data review', async ({ page }) => {
+  await page.goto('/?utm_campaign=private-example')
+  const routes = page.locator('#working-with-sprinter')
+  for (const destination of [
+    'https://sprinterdataworks.com/fit-audit',
+    'https://sprinterconsulting.com/owner-handoff',
+  ]) {
+    const link = routes.locator(`a[href="${destination}?utm_source=studio&utm_medium=site"]`)
+    await expect(link).toBeVisible()
+    await expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+    await expect(link).toHaveAttribute('data-analytics-event', 'outbound_click')
+  }
+  await expect(routes).toContainText('approve any buyer introduction separately')
 })
 
 test('header routes to the on-page Work with Sprinter router, not a single offer', async ({ page }, testInfo) => {

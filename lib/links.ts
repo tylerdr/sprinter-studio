@@ -17,6 +17,8 @@ export const outbound = {
   sprinterAi: `https://sprinter.ai${UTM}`,
   consulting: `https://sprinterconsulting.com${UTM}`,
   dataworks: `https://sprinterdataworks.com${UTM}`,
+  fitReview: `https://sprinterdataworks.com/fit-audit${UTM}`,
+  ownerHandoff: `https://sprinterconsulting.com/owner-handoff${UTM}`,
   tyler: `https://tylerdreher.com${UTM}`,
   amble: `https://ambleideation.com${UTM}`,
   github: 'https://github.com/tylerdr/sprinter-studio',
