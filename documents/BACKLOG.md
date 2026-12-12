@@ -5,6 +5,7 @@
 ---
 
 ## Active Sprint
+- [x] Add separate owner handoff and licensing review links with source tags, preserve partner access and correct the PortCoAudit record.
 - [ ] T001: [Task name] — [brief description] `HIGH`
 - [ ] T002: [Task name] `HIGH`
 

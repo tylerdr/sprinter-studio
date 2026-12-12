@@ -99,10 +99,11 @@ const routes: ReadonlyArray<{
   },
   {
     eyebrow: 'Data · for business owners · sprinterdataworks.com',
-    title: 'Understand, prepare and license your business data to help fund your AI work.',
-    body: 'Sprinter Dataworks is the data practice in the Sprinter family. What it does, its terms and its limits are set out on its own site.',
+    title: 'Could your company license its work history?',
+    body: 'Picture a repair, from the original request to the final test. Sprinter DataWorks can assess a description of those records. Keep your files private. You approve any buyer introduction separately. Sprinter may earn a referral fee.',
     links: [
-      { label: 'See Sprinter Dataworks', href: outbound.dataworks, primary: true },
+      { label: 'Request a free data licensing review', href: outbound.fitReview, primary: true },
+      { label: 'Keeping it in-house? Document an owner handoff', href: outbound.ownerHandoff },
     ],
   },
 ]
@@ -534,9 +535,8 @@ function CommercialRoutes() {
             How do I work with Sprinter?
           </h2>
           <p className="mt-5 text-text-muted leading-relaxed">
-            Sprinter Studio sells nothing. Pick the route that matches what you
-            need; each one lives on its own Sprinter site, with its own price and
-            terms. Most leaders start with the Executive AI Accelerator.
+            Choose the problem you want to solve. Each practice explains its own
+            scope and terms. For executive training, start with the Executive AI Accelerator.
           </p>
         </Reveal>
 

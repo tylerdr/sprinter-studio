@@ -1,5 +1,13 @@
 # Session Handoff
 
+## 2026-12-12 · Business owner routes
+
+The existing Studio router now directs owners to a description-only licensing review or a separate workflow handoff. No form responses travel between properties. The family footer, product review, executive paths and partner contact stay in place. The PortCoAudit record now matches the [public research offer](https://portcoaudit.com/pricing) and omits a screenshot of an obsolete workshop.
+
+The SEO contract, lint, typecheck and production-mode build passed. Playwright passed 20 checks with four device-specific skips. Confirm the live owner handoff destination before merging, then verify the two links on the public site.
+
+## Prior release
+
 2026-11-23 — Sprinter web family Phase 1: Studio as "Prove"
 
 ## Current state
