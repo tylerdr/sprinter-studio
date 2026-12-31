@@ -52,3 +52,6 @@ Tyler: Add other Tai Durden projects that are live on real domains, including re
 ## 2026-12-12 · Business owner routes
 
 Give business owners clear routes to workflow handoffs and licensing reviews. Preserve the venture ledger and independent brands.
+
+## 2026-12-31 · Sprinter marketing
+Coordinate the four Sprinter sites around the brand launch. Keep Studio's experiment record clear, connect it to the films and appropriate practice, and verify campaign attribution and conversion paths before and after publishing.

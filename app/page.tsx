@@ -14,8 +14,9 @@ import { buttonVariants } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { outbound, trackOutbound, trackRoute } from '@/lib/links'
 import { cn } from '@/lib/utils'
-import { ArrowRight, ArrowUpRight, Github, Mail } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Github, Mail, Play } from 'lucide-react'
 import Link from 'next/link'
+import Image from 'next/image'
 
 const stages = [
   {
@@ -30,7 +31,7 @@ const stages = [
     title: 'Sprint',
     subtitle: 'Build the smallest test',
     description:
-      'A bounded implementation intended to answer a specific question. Shipping is not the same as finding demand.',
+      'A bounded implementation intended to answer a specific question. The test asks whether someone would use the result again.',
   },
   {
     key: 'sail',
@@ -43,31 +44,31 @@ const stages = [
 
 const operatingRules = [
   {
-    title: 'AI accelerates the work; humans remain accountable.',
-    body: 'Agents can research, draft, code, test, and operate bounded workflows. Product judgment, safety, prioritization, customer relationships, and the decision to ship or stop remain human responsibilities.',
+    title: 'Put a person in charge.',
+    body: 'AI can draft the first pass. A named person checks the work, handles sensitive decisions and owns the relationship with the customer.',
   },
   {
-    title: 'A deployed property is evidence of execution, not a business.',
-    body: 'The ledger includes hypotheses, prototypes, tools, services, infrastructure, and live properties. Stage, evidence, and the next decision matter more than the number of entries.',
+    title: 'Count what changed for a user.',
+    body: 'A working prototype tells us we can build it. Watch the next job. Did the estimator find the collision, correct the order and come back with another drawing?',
   },
 ] as const
 
 const lessons = [
   {
-    title: 'Distribution is the gate.',
-    body: 'AI makes software cheaper to produce. It does not manufacture trust, access to buyers, or a painful workflow. Experiments without a credible path to demand should stop quickly.',
+    title: 'Find the next buyer early.',
+    body: 'Who already feels the cost of a missed exception? Who can introduce us? Ask for a second conversation before investing in a larger build.',
   },
   {
-    title: 'Domain access beats generic cleverness.',
-    body: 'The strongest opportunities come from people who understand the exceptions, economics, language, and buying process of real work.',
+    title: 'Start with the awkward cases.',
+    body: 'An experienced partner can name the missing field, unusual order or disputed figure that makes a polished demo fall apart.',
   },
   {
-    title: 'Reuse should compound, not create sameness.',
-    body: 'Shared integrations, evaluation patterns, context structures, and operating infrastructure should make future delivery faster while each workflow remains specific to its user.',
+    title: 'Keep the parts that travel.',
+    body: 'A permissions check or a test for missing information can serve another project. The person doing the job still decides what the result should look like.',
   },
   {
-    title: 'Stop decisions are part of the output.',
-    body: 'A small experiment that invalidates a weak idea is useful. Keeping every property alive to inflate the portfolio would turn the ledger into theater.',
+    title: 'Write down why we stopped.',
+    body: 'Record the assumption, the evidence against it and what would have to change to justify another try.',
   },
 ] as const
 
@@ -82,10 +83,12 @@ const routes: ReadonlyArray<{
   {
     eyebrow: 'Advise · for leaders · sprinterconsulting.com',
     title: 'Turn one executive\u2019s recurring work into reliable AI workflows.',
-    body: 'The Executive AI Accelerator is two private 60-minute working sessions over one week using Claude Cowork, ChatGPT, Copilot, Gemini, or another approved tool. Implementation comes only after real use earns it.',
+    body: 'Use an approved AI tool to prepare one piece of recurring work. The Executive AI Accelerator includes two private 60-minute sessions in one week. A team can also rehearse a handoff together.',
     links: [
       { label: 'Executive AI Accelerator — $2,500', href: outbound.executiveAccelerator, primary: true },
       { label: 'Five-leader portfolio pack — $10,000', href: outbound.portfolioAccelerator },
+      { label: 'Run the family office exercises', href: outbound.familyOffices },
+      { label: 'Explore Walk the Work in Orange County', href: outbound.workshop },
       { label: 'Implementation-ready workflow? Sprinter Consulting', href: outbound.consulting },
     ],
   },
@@ -112,7 +115,7 @@ const faqItems = [
   {
     question: 'What is Sprinter Studio?',
     answer:
-      'Sprinter Studio is the venture studio of Sprinter, the applied AI firm Tyler Dreher founded in 2018. It publishes partner incubations and internal experiments with their stage, status, and what is still unproven, including the decisions to stop. It is a public record, not a commercial offer.',
+      'Sprinter Studio is the venture studio of Sprinter, the applied AI firm Tyler Dreher founded in 2018. It publishes partner incubations and internal experiments with their stage, status, and what is still unproven, including the decisions to stop. The commercial options have their own links below.',
   },
   {
     question: 'How do I work with Sprinter?',
@@ -168,70 +171,44 @@ function Eyebrow({
 
 function Hero() {
   return (
-    <section className="relative min-h-[88vh] overflow-hidden px-6 pt-24 flex items-center">
+    <section className="studio-intro relative overflow-hidden px-6">
       <div className="absolute inset-0 bg-chalk-grid" aria-hidden="true" />
-
-      <div className="relative max-w-5xl mx-auto text-center py-20">
-        <Reveal immediate duration={0.6} y={28}>
-          <Eyebrow className="mb-6">
-            Sprinter Studio · the venture studio of Sprinter
-          </Eyebrow>
-          <h1 className="font-display text-4xl md:text-6xl font-medium tracking-tight text-balance leading-[1.08]">
-            Partner incubations and internal experiments,{' '}
-            <span className="text-chalk-green">published while unproven.</span>
-          </h1>
+      <div className="studio-spread relative max-w-6xl mx-auto">
+        <Reveal immediate duration={0.55} y={18} className="min-w-0">
+          <Eyebrow className="mb-6">Sprinter Studio · Venture ledger</Eyebrow>
+          <h1>Which ideas <em>earn another week?</em></h1>
+          <p className="studio-promise">
+            AI product experiments, published while unproven. See what we tried with partners and on our own, what we still need to learn and why some projects stopped.
+          </p>
+          <div className="studio-actions">
+            <Link href="#pipeline" className={cn(buttonVariants({ size: 'lg' }), 'font-semibold')}>
+              Read the experiment ledger <ArrowRight aria-hidden="true" />
+            </Link>
+            <Link href="/playbook" className={cn(buttonVariants({ variant: 'link', size: 'lg' }), 'px-0')}>
+              How we decide what continues
+            </Link>
+          </div>
+          <p className="mt-5 text-base text-text-muted">
+            <Link href="#working-with-sprinter" {...trackRoute('hero')}
+              className="text-chalk-green underline decoration-hairline-strong underline-offset-4 hover:decoration-chalk-green">
+              Looking to work with Sprinter? Find the right route
+            </Link>
+          </p>
         </Reveal>
-
-        <Reveal
-          as="p"
-          immediate
-          duration={0.6}
-          delay={0.18}
-          className="mt-7 text-lg md:text-xl text-foreground max-w-3xl mx-auto leading-relaxed"
-        >
-          Sprinter Studio is the public ledger of Sprinter&apos;s AI product
-          experiments. Each entry shows its track, stage, status, and what is
-          still unproven, including the work we stop.
-        </Reveal>
-
-        <Reveal
-          immediate
-          duration={0.6}
-          delay={0.34}
-          className="mt-9 flex flex-wrap items-center justify-center gap-4"
-        >
-          <Link
-            href="#pipeline"
-            className={cn(buttonVariants({ size: 'lg' }), 'font-semibold')}
-          >
-            Read the experiment ledger
-          </Link>
-          <Link
-            href="/playbook"
-            className={cn(
-              buttonVariants({ variant: 'outline', size: 'lg' }),
-              'border-hairline-strong hover:border-chalk-green',
-            )}
-          >
-            How we decide what continues
-          </Link>
-        </Reveal>
-
-        <Reveal
-          as="p"
-          immediate
-          duration={0.6}
-          delay={0.46}
-          className="mt-7 text-sm text-text-muted"
-        >
-          This is a record, not an offer.{' '}
-          <Link
-            href="#working-with-sprinter"
-            {...trackRoute('hero')}
-            className="text-chalk-green underline decoration-hairline-strong underline-offset-4 hover:decoration-chalk-green"
-          >
-            Looking to work with Sprinter? Find the right route
-          </Link>
+        <Reveal immediate duration={0.62} delay={0.1} y={12} className="min-w-0">
+          <a className="studio-film" href={outbound.drawingFilm}
+            {...trackOutbound('studio-hero-film')} data-asset="film-04">
+            <div className="studio-poster">
+              <Image src="/brand/last-inch.jpg" alt="The door of a miniature kitchen cabinet opens toward a wall." width={1280} height={720} priority unoptimized />
+              <span className="studio-film-link">
+                <span className="studio-play"><Play size={22} fill="currentColor" aria-hidden="true" /></span>
+                Watch The last inch
+                <ArrowUpRight size={19} aria-hidden="true" />
+              </span>
+            </div>
+            <div className="studio-caption"><span>Fictional product test</span><span>00:46</span></div>
+            <p>Would an estimator pay to catch this before the cabinet leaves the shop?</p>
+          </a>
         </Reveal>
       </div>
     </section>
@@ -441,6 +418,11 @@ function PipelineSection() {
                 </span>
               </a>
               <a
+                href={outbound.partnerForm}
+                {...trackOutbound('partner-incubation-form')}
+                className="mt-4 flex w-fit items-center gap-1.5 text-sm text-chalk-green underline underline-offset-4"
+              >Use the partner inquiry form <ArrowUpRight className="size-4" aria-hidden /></a>
+              <a
                 href={outbound.productWedgeReview}
                 target="_blank"
                 {...trackOutbound('partner-incubation-build')}
@@ -588,14 +570,20 @@ function CommercialRoutes() {
             incubate a new product with us as a named partner. You bring domain
             access, a clear owner, credible distribution, and aligned economics.
           </p>
+          <div className="shrink-0 flex flex-col items-start gap-3">
+          <a href={outbound.partnerForm} {...trackOutbound('commercial-routes-partner-form')}
+             className="inline-flex items-center gap-1.5 text-chalk-green underline underline-offset-4">
+            Use the partner inquiry form <ArrowUpRight className="size-4" aria-hidden />
+          </a>
           <a
             href={outbound.partnerInquiry}
             {...trackOutbound('commercial-routes-partner')}
             className="inline-flex shrink-0 items-center gap-1.5 text-chalk-green underline decoration-hairline-strong underline-offset-4 hover:decoration-chalk-green"
           >
-            Propose a partner incubation
+            Email Sprinter directly
             <Mail className="w-4 h-4" aria-hidden="true" />
           </a>
+          </div>
         </Reveal>
       </div>
     </section>

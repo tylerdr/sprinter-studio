@@ -12,7 +12,9 @@ export const outbound = {
   skillsCheck: `https://sprinter.ai/ai-skills-check${UTM}`,
   productWedgeReview: `https://sprinter.ai/product-wedge-review${UTM}`,
   // Temporary aliases keep older components compiling while copy migrates.
-  workshop: `https://sprinterconsulting.com/executive-ai-accelerator${UTM}`,
+  workshop: `https://sprinterconsulting.com/workshops${UTM}`,
+  familyOffices: `https://sprinterconsulting.com/family-offices${UTM}`,
+  drawingFilm: `https://sprinterconsulting.com/films/last-inch${UTM}&utm_campaign=film_library&utm_content=film-04`,
   portfolioPack: `https://sprinterconsulting.com/portfolio-executive-ai-accelerator${UTM}`,
   sprinterAi: `https://sprinter.ai${UTM}`,
   consulting: `https://sprinterconsulting.com${UTM}`,
@@ -22,7 +24,8 @@ export const outbound = {
   tyler: `https://tylerdreher.com${UTM}`,
   amble: `https://ambleideation.com${UTM}`,
   github: 'https://github.com/tylerdr/sprinter-studio',
-  // Not a site, so no UTM pair; the tracker records the address as destination.
+  partnerForm: `https://sprinter.ai/studio-inquiry${UTM}`,
+  // The mail link records the action only.
   partnerInquiry: 'mailto:hi@sprinter.ai?subject=Partner%20incubation%20proposal',
 } as const
 
@@ -67,8 +70,8 @@ export const related = [
 
 /**
  * Marks an outbound anchor for the delegated click tracker mounted in the
- * root layout (`OutboundTracker`). Spread onto the `<a>`; the href (with its
- * UTM pair) is left untouched.
+ * root layout (`OutboundTracker`). Spread onto the `<a>`; only a recognized
+ * campaign overrides the site's default tags on navigation.
  */
 export function trackOutbound(placement: string) {
   return {

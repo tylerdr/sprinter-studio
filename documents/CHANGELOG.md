@@ -108,3 +108,7 @@ Added Scope Your SaaS, ClosePilot SOP and CloseKit as internal Sprint records wi
 Lint, typecheck, SEO contract, record-preservation checks and independent source review pass. The normal build is blocked locally by Google Fonts network access; a clearly labeled build using bundled-font test responses passed. Desktop/mobile checks passed for the ledger, three detail pages, navigation, copy, links and metadata; six declared social-image responses are valid 1200×630 PNGs; sitemap contains 35 URLs. See `HANDOFF.md` for validation limits and local artifacts.
 
 Prepared on `chore/recent-venture-listings-20261023`; not remotely published, merged or deployed by this task. Normal Vercel build and exact-deployment verification remain with the coordinating task.
+
+## 2026-12-31 · Film, practice links and partner intake
+
+Updated the Studio home page, narrow-screen ledger and link preview. The drawing example opens the matching Sprinter Consulting film. Sprinter AI receives Studio partnership requests through a dedicated form. Site analytics omit parameters from page URLs, respect privacy signals and use a limited list of campaign codes. The portfolio and permanent identity stay intact.
