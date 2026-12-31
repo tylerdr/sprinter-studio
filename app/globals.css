@@ -48,20 +48,20 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 
   /* The builder's board (D19): shared ground and chalk tokens. */
-  --color-board: #0e0d0b;
-  --color-board-2: #14130f;
-  --color-board-3: #1b1915;
-  --color-chalk: #f2efe7;
-  --color-chalk-2: #b9b3a6;
+  --color-board: #06241b;
+  --color-board-2: #0c3127;
+  --color-board-3: #123e31;
+  --color-chalk: #fcf6e9;
+  --color-chalk-2: #c9dcd2;
   /* chalk-3 is ~4.6:1 — never set type below 12px in it. */
-  --color-chalk-3: #837d70;
+  --color-chalk-3: #99b5a7;
   --color-hairline: rgba(242, 239, 231, 0.13);
   --color-hairline-strong: rgba(242, 239, 231, 0.3);
 
   /* Studio's chalk sticks: green accent, amber for status labels. */
-  --color-chalk-green: #8fd8ab;
-  --color-chalk-green-deep: #4f9c72;
-  --color-chalk-amber: #e2c185;
+  --color-chalk-green: #b9e5c6;
+  --color-chalk-green-deep: #73be90;
+  --color-chalk-amber: #ffb882;
 
   /* Legacy utility names, repointed to board tokens. */
   --color-surface: var(--color-board-2);
@@ -76,50 +76,50 @@
   /* Emitted brand tokens. @theme inline does not emit custom properties,
      and the theme aliases plus the hand-authored CSS below reference
      these via var() — they must exist at runtime. */
-  --color-board: #0e0d0b;
-  --color-board-2: #14130f;
-  --color-board-3: #1b1915;
-  --color-chalk: #f2efe7;
-  --color-chalk-2: #b9b3a6;
-  --color-chalk-3: #837d70;
+  --color-board: #06241b;
+  --color-board-2: #0c3127;
+  --color-board-3: #123e31;
+  --color-chalk: #fcf6e9;
+  --color-chalk-2: #c9dcd2;
+  --color-chalk-3: #99b5a7;
   --color-hairline: rgba(242, 239, 231, 0.13);
   --color-hairline-strong: rgba(242, 239, 231, 0.3);
-  --color-chalk-green: #8fd8ab;
-  --color-chalk-green-deep: #4f9c72;
-  --color-chalk-amber: #e2c185;
+  --color-chalk-green: #b9e5c6;
+  --color-chalk-green-deep: #73be90;
+  --color-chalk-amber: #ffb882;
 
-  --background: #0e0d0b;
-  --foreground: #f2efe7;
-  --card: #14130f;
-  --card-foreground: #f2efe7;
-  --popover: #14130f;
-  --popover-foreground: #f2efe7;
-  --primary: #8fd8ab;
-  --primary-foreground: #0e0d0b;
-  --secondary: #1b1915;
-  --secondary-foreground: #f2efe7;
-  --muted: #1b1915;
-  --muted-foreground: #b9b3a6;
-  --accent: #1b1915;
-  --accent-foreground: #f2efe7;
+  --background: #06241b;
+  --foreground: #fcf6e9;
+  --card: #0c3127;
+  --card-foreground: #fcf6e9;
+  --popover: #0c3127;
+  --popover-foreground: #fcf6e9;
+  --primary: #ff8b4f;
+  --primary-foreground: #06241b;
+  --secondary: #123e31;
+  --secondary-foreground: #fcf6e9;
+  --muted: #123e31;
+  --muted-foreground: #c9dcd2;
+  --accent: #123e31;
+  --accent-foreground: #fcf6e9;
   --destructive: #d08770;
   --border: rgba(242, 239, 231, 0.13);
   --input: rgba(242, 239, 231, 0.13);
-  --ring: #8fd8ab;
-  --chart-1: #8fd8ab;
-  --chart-2: #e2c185;
-  --chart-3: #4f9c72;
-  --chart-4: #b9b3a6;
-  --chart-5: #837d70;
+  --ring: #b9e5c6;
+  --chart-1: #b9e5c6;
+  --chart-2: #ffb882;
+  --chart-3: #73be90;
+  --chart-4: #c9dcd2;
+  --chart-5: #99b5a7;
   --radius: 0.25rem;
-  --sidebar: #14130f;
-  --sidebar-foreground: #f2efe7;
-  --sidebar-primary: #8fd8ab;
-  --sidebar-primary-foreground: #0e0d0b;
-  --sidebar-accent: #1b1915;
-  --sidebar-accent-foreground: #f2efe7;
+  --sidebar: #0c3127;
+  --sidebar-foreground: #fcf6e9;
+  --sidebar-primary: #b9e5c6;
+  --sidebar-primary-foreground: #06241b;
+  --sidebar-accent: #123e31;
+  --sidebar-accent-foreground: #fcf6e9;
   --sidebar-border: rgba(242, 239, 231, 0.13);
-  --sidebar-ring: #8fd8ab;
+  --sidebar-ring: #b9e5c6;
 }
 
 @layer base {

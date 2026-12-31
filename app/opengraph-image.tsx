@@ -1,15 +1,11 @@
-import { ogSize, renderOgCard } from '@/lib/og-card'
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 
-export const alt =
-  'Sprinter Studio — partner incubations and internal experiments, published while unproven'
-export const size = ogSize
-export const contentType = 'image/png'
+export const alt = "Sprinter Studio. What did we try? What did we stop?";
+export const size = { width:1200, height:630 };
+export const contentType = "image/png";
 
-export default async function Image() {
-  return renderOgCard({
-    eyebrow: 'SPRINTER STUDIO — THE PUBLIC LEDGER',
-    lead: ['Partner incubations and', 'internal experiments,'],
-    rest: 'published while unproven.',
-    sub: 'Every entry shows its track, stage, status, and what is still unproven, including the work we stop.',
-  })
+export default async function OpenGraphImage() {
+  const image = await readFile(join(process.cwd(), "public/share/studio.png"));
+  return new Response(new Uint8Array(image), {headers:{"Content-Type":contentType}});
 }

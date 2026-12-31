@@ -1,0 +1,61 @@
+@font-face{font-family:"Sprinter Display";font-weight:200 800;font-style:normal;font-display:swap;src:url(/brand/bricolage.woff2) format("woff2")}
+@font-face{font-family:"Sprinter Text";font-weight:100 1000;font-style:normal;font-display:swap;src:url(/brand/dm.woff2) format("woff2")}
+@font-face{font-family:"Sprinter Italic";font-weight:100 900;font-style:italic;font-display:swap;src:url(/brand/fraunces.woff2) format("woff2")}
+@font-face{font-family:"Sprinter Mono";font-weight:500;font-style:normal;font-display:swap;src:url(/brand/plex.woff2) format("woff2")}
+:root{
+ --sprinter-ink:#0c3127;
+ --sprinter-forest:#0c3127;
+ --sprinter-pine:#15533e;
+ --sprinter-paper:#fcf6e9;
+ --sprinter-signal:#ff7735;
+ --sprinter-clay:#a1380f;
+ --sprinter-mist:#f0e8d6;
+ --sprinter-leaf:#c9e8d4;
+ --sprinter-quiet:#465e53;
+ --sprinter-dark:#06241b;
+ --sprinter-rule:rgb(12 49 39 / .21);
+ --sprinter-title:"Sprinter Display",Arial,sans-serif;
+ --sprinter-text:"Sprinter Text",Arial,sans-serif;
+ --sprinter-italic:"Sprinter Italic",Georgia,serif;
+ --sprinter-mono:"Sprinter Mono",ui-monospace,monospace;
+ --font-fraunces:var(--sprinter-title);
+ --font-geist-sans:var(--sprinter-text);
+ --font-geist-mono:var(--sprinter-mono);
+}
+
+.font-display,h1,h2,h3{font-family:var(--sprinter-title);font-weight:640;letter-spacing:-.027em}
+body{font-family:var(--sprinter-text);font-weight:460}
+.studio-intro{background:var(--sprinter-ink);padding-block:clamp(9rem,12vw,12rem) clamp(5rem,8.6vw,8rem)}
+.studio-intro>.bg-chalk-grid{opacity:.32}
+.studio-spread{display:grid;grid-template-columns:.968fr 1.032fr;gap:clamp(2rem,5.6vw,5.4rem);align-items:center}
+.studio-spread h1{font-size:clamp(3.43rem,5.15vw,4.93rem);line-height:1.005;letter-spacing:-.032em;max-width:16ch;text-wrap:balance}
+.studio-spread h1 em{font:italic 430 1em/1.03 var(--sprinter-italic);color:#f6d8ae;display:block;text-wrap:balance}
+.studio-promise{margin-top:1.52rem;font-size:clamp(1.124rem,1.42vw,1.325rem);line-height:1.51;max-width:44ch;letter-spacing:-.01em}
+.studio-actions{display:flex;flex-wrap:wrap;gap:.59rem 1.35rem;align-items:center;margin-top:1.9rem}
+.studio-actions a{font-size:1rem;min-height:3.18rem}
+.studio-actions a:first-child{background:var(--sprinter-signal);color:var(--sprinter-dark);padding-inline:1.29rem;font-weight:680}
+.studio-actions a:first-child:hover{background:#ff9a68}
+.studio-actions a+a{color:var(--sprinter-paper);padding-inline:0;min-height:2.69rem}
+.studio-film{display:block;width:100%;max-width:45rem;border-radius:.9rem}
+.studio-poster{position:relative;aspect-ratio:16/9;background:var(--sprinter-dark);overflow:hidden;border-radius:.825rem}
+.studio-poster img{width:100%;height:auto;display:block}
+.studio-film-link{position:absolute;inset:0;background:linear-gradient(transparent 54%,#001f17ea);display:flex;gap:.87rem;align-items:center;padding:clamp(1rem,2.1vw,1.525rem);padding-top:31%;font-weight:640;font-size:1.087rem;color:var(--sprinter-paper)}
+.studio-play{border-radius:100%;background:var(--sprinter-signal);display:grid;place-content:center;padding-left:.14rem;width:3.25rem;height:3.25rem;color:var(--sprinter-dark)}
+.studio-caption{display:flex;justify-content:space-between;gap:1rem;font:500 .791rem/1.46 var(--sprinter-mono);text-transform:uppercase;letter-spacing:.044em;margin-top:1.45rem;color:var(--sprinter-leaf)}
+.studio-film p{font:570 clamp(1.26rem,1.81vw,1.52rem)/1.28 var(--sprinter-title);margin-top:.77rem;color:var(--sprinter-paper);letter-spacing:-.017em;max-width:40ch}
+@media(prefers-reduced-motion:no-preference){.studio-poster img{transition:transform .5s}.studio-film:hover img{transform:scale(1.035)}}
+@media(max-width:900px){.studio-spread{grid-template-columns:1fr}.studio-intro{padding-block:7.9rem 4rem}.studio-promise{line-height:1.44}}
+@media(max-width:540px){
+ .studio-intro{padding-inline:1.25rem;padding-top:6.97rem}
+ .studio-spread h1{font-size:clamp(2.62rem,11.65vw,3.59rem)}
+ .studio-film-link{font-size:.97rem;gap:.55rem}
+ .studio-play{width:2.62rem;height:2.62rem}
+ .studio-caption{font-size:.728rem}
+ .studio-actions{margin-top:1.28rem;gap:.38rem}
+ .studio-actions a{height:auto;white-space:normal;text-align:center;line-height:1.27}
+}
+
+@media(max-width:380px) {
+ #pipeline,#pipeline>div,#pipeline article,#pipeline a,#pipeline li,#pipeline a>div{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ #pipeline [data-slot="badge"] {height:auto;max-width:100%;white-space:normal;line-height:1.3;padding-block:3px}
+}

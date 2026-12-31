@@ -16,11 +16,11 @@ function VentureCard({ venture, index }: { venture: Venture; index: number }) {
     <Reveal delay={index * 0.05} duration={0.3}>
       <Link href={`/ventures/${venture.slug}`}>
         <div
-          className="group relative rounded-lg border p-3 transition-[translate,border-color] duration-200 hover:-translate-y-px hover:border-chalk-green! motion-reduce:hover:translate-y-0 cursor-pointer bg-card"
+          className="group relative min-w-0 max-w-full [overflow-wrap:anywhere] rounded-lg border p-3 transition-[translate,border-color] duration-200 hover:-translate-y-px hover:border-chalk-green! motion-reduce:hover:translate-y-0 cursor-pointer bg-card"
           style={{ borderColor: `${config.hex}30` }}
         >
-          <div className="flex items-start justify-between gap-2">
-            <div className="min-w-0">
+          <div className="flex min-w-0 items-start justify-between gap-2 max-[380px]:flex-col md:max-lg:flex-col">
+            <div className="min-w-0 max-w-full">
               <p className="font-medium text-sm text-foreground truncate group-hover:text-primary transition-colors">
                 {venture.name}
               </p>
@@ -33,7 +33,7 @@ function VentureCard({ venture, index }: { venture: Venture; index: number }) {
                 things, and the column already encodes stage. */}
             <Badge
               variant="outline"
-              className="text-[10px] shrink-0 border-border-subtle text-text-muted"
+              className="max-w-full h-auto whitespace-normal text-[11px] shrink-0 border-border-subtle text-text-muted"
             >
               {venture.archetype}
             </Badge>
@@ -66,7 +66,7 @@ export function Pipeline() {
         const stageVentures = pipelineVentures.filter((v) => v.stage === stage)
 
         return (
-          <div key={stage} className="space-y-3">
+          <div key={stage} className="min-w-0 space-y-3">
             <div className="flex items-center gap-2 mb-4 pb-3 border-b" style={{ borderColor: `${config.hex}40` }}>
               <PhaseGlyph phase={stage} className="w-5 h-5 shrink-0" />
               <h3

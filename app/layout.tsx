@@ -1,28 +1,13 @@
+import { Suspense as JourneyBoundary } from "react";
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Geist, Geist_Mono } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
+import { SiteAnalytics } from "@/lib/site-analytics";
 
 import { OutboundTracker } from "@/app/components/OutboundTracker";
 import { SiteFooter } from "@/app/components/SiteFooter";
 import { SiteHeader } from "@/app/components/SiteHeader";
 
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  axes: ["opsz"],
-});
+import "./brand.css";
 
 const title = "Sprinter Studio — venture studio and public AI ledger";
 
@@ -151,7 +136,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${geistSans.variable} ${geistMono.variable} ${fraunces.variable}`}
+      className="dark "
     >
       <head>
         <script
@@ -165,8 +150,7 @@ export default function RootLayout({
         <SiteHeader />
         {children}
         <SiteFooter />
-        <Analytics />
-        <OutboundTracker />
+        <JourneyBoundary fallback={null}><SiteAnalytics /><OutboundTracker /></JourneyBoundary>
       </body>
     </html>
   );
