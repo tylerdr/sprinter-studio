@@ -44,3 +44,8 @@
 - [ ] `package.json` build script calls `pnpm` while the repo locks with npm (`package-lock.json`).
 - [ ] Phase 2: Sprinter masterbrand (logo, palette, type) — separate design track.
 
+## December 2026 · Follow-up
+
+- [x] Add the drawing film, workshop, family office and dedicated partner paths.
+- [x] Verify mobile ledger readability and approved campaign handoffs.
+- [ ] Compare confirmed Studio inquiries with paid build requests after the first distribution cycle. Keep inquiries, qualified opportunities and published partnerships separate.
